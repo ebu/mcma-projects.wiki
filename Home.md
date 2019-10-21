@@ -149,7 +149,7 @@ d)	Transcribe-audio: speech to text
 6. Next step consists of updating the index.js under worker/src: define the  dependencies, addProfiles and handleOperations as appropriate
 7. Update the s3-trigger (beware of the patterns and the note on how to EXTRACT UUID FROM FILENAME!!) and sns-trigger files
 
-## III.	REGISTER JOB OUTPUT RESULTS
+### III.	REGISTER JOB OUTPUT RESULTS
 1.	Each register step follows the same pattern
 a)	Get the data / resources files coming as output from the service
 b)	Consolidate resources as files at chosen locations and associations of the essences as locators in bmContent and provide httpEndpoints
@@ -159,20 +159,22 @@ d)	Etc.
 3.	Update multi-cloud-ai-workflow/workflows/build.gradle with new steps
 
 ###IV.	DEPLOYMENT USING TERRAFORM
-1.	Update multi-cloud-ai-workflow/deployment/registry/src/index
-a)	Add new JOB_PROFILES
-b)	Update the definition of the createServices function
-2.	Update multi-cloud-ai-workflow/deployment/services (see above)
-3.	Update 
-a)	multi-cloud-ai-workflow/deployment/workflows/ai.tf and define new step functions
-b)	multi-cloud-ai-workflow/deployment/workflows/ai.json and update the “lambdas for AI workflow” definition by mimicking existing structures – do not forget the “AI workflow” vars at the end of the file
+* Update multi-cloud-ai-workflow/deployment/registry/src/index
+1. Add new JOB_PROFILES
+2. Update the definition of the createServices function
+
+* Update multi-cloud-ai-workflow/deployment/services (see above)
+
+* Update 
+1. multi-cloud-ai-workflow/deployment/workflows/ai.tf and define new step functions
+2. multi-cloud-ai-workflow/deployment/workflows/ai.json and update the “lambdas for AI workflow” definition by mimicking existing structures – do not forget the “AI workflow” vars at the end of the file
 
 ###V.	TEST
-1.	Gradlew deploy
-2.	Copy and paste website url in browser
-3.	Select video (if not available, go to AWS console and upload/copy video to the upload bucket)
-4.	Run workflow (name and description are required) – if workflow is validated, click on “goto workflow”.
-5.	In case of doubt, monitor progress from AWS console -> step function, could watch, etc.
+1. Gradlew deploy
+2. Copy and paste website url in browser
+3. Select video (if not available, go to AWS console and upload/copy video to the upload bucket)
+4. Run workflow (name and description are required) – if workflow is validated, click on “goto workflow”.
+5. In case of doubt, monitor progress from AWS console -> step function, could watch, etc.
 
 ###VI.	ADDITIONAL INFORMATION 
 1.	Deploy service on ECS from docker image
