@@ -38,7 +38,7 @@ See the Terraform website (Create directory c:\terraform move zip’s terraform.
 
 **3. Video:** The full experience works only for video 2015_GF_ORF_00_18_09_conv.mp4 to be copied from the mcma media repository into the upload repository on AWS S3.
 
-**4. Translation** requires a correct transcription output file. The reference transcription is provided for 2015_GF_ORF_00_18_09_conv.mp4. There is no editor in the demo and the file is preloaded and used when appropriate as the workflow executes. For instance, STT_OUTPUT from AWS transcribe is replaced by STT_OUTPUT_CLEAN for use by AWS translate (for obvious performance reasons). For the same reason, a clean subtitle file is provided for the translated file. The two files stt_output_clean.txt and srt_translation_output.srt are preloaded with data contained in the website folder (respectively in the asset stt and srt folders) when the project is deployed using Gradle.
+**4. Translation** requires a correct transcription output file. The reference transcription is provided for 2015_GF_ORF_00_18_09_conv.mp4. There is no editor in the demo and the file is preloaded and used when appropriate as the workflow executes. For instance, STT_OUTPUT from AWS transcribe is replaced by STT_OUTPUT_CLEAN for use by AWS translate (for obvious performance reasons). For the same reason, a clean subtitle file is provided for the translated file for use for text-to-speech timing. The two files stt_output_clean.txt and srt_translation_output.srt are preloaded with data contained in the website folder (respectively in the asset stt and srt folders) when the project is deployed using Gradle.
 
 **5. Setup procedure**
 * Clone this repository to your local harddrive: Cmd -> “git clone https://github.com/ebu/mcma-projects or from the repo online and /or using the github app.
@@ -89,7 +89,7 @@ AzureApiUrl=https://api.videoindexer.aiSave the file.
 
 **7. Updating workflow with new service**: job description and call, service, job results and deployment
 
-JOB INITIATOR: Define a workflow step, which will initiate a call to a service (e.g. AWS STT or a service deployed under AWS ECS, etc. -> in mcma, these initiators are number as even steps (2,4,6…) -> except for validate-speech-to-text for which the initiator is step 31
+### JOB DECRIPTION AND CALL: Define a workflow step, which will initiate a call to a service (e.g. AWS STT or a service deployed under AWS ECS, etc. -> in mcma, these initiators are number as even steps (2,4,6…) -> except for validate-speech-to-text for which the initiator is step 31
 •	Go to your local github repository, create a branch for your own development and go to multi-cloud-ai-workflow/ai(if working on new ai services)
 •	Copy and paste any of the existing even steps (full directory). 02-extract-speech-to-text represents a basic structure. Renumber (MUST start with a unique 2 digit number)
 •	Open src/index.js to customise the code
