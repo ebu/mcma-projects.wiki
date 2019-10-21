@@ -32,12 +32,12 @@ See the Terraform website (Create directory c:\terraform move zip’s terraform.
 8. Azure video indexer account, a free account can be used for testing. Follow these instructions: https://docs.microsoft.com/en-us/azure/cognitive-services/video-indexer/video-indexer-use-apis
 
 ## FULL DEMO EXPERIENCE FROM THE AZURE_STTBENCHMARKING BRANCH 
-* Clone repo from that branch and gradlew deploy from that directory in your local repo.
-* Full demo: AWS transcribe + translate English to French) + subtitles (SRT + VTT for the HTML5 media player) + celebrity identification + emotions + text-to-Speech using Polly and AZURE all metadata, incl. transcribe and celebrity identification. STT benchmarking is implemented on both branches.
-* The full experience works only for video 2015_GF_ORF_00_18_09_conv.mp4 to be copied from the mcma media repository into the upload repository on AWS S3.
-* Translation requires a correct transcription output file. The reference transcription is provided for 2015_GF_ORF_00_18_09_conv.mp4. There is no editor in the demo and the file is preloaded and used when appropriate as the workflow executes. For instance, STT_OUTPUT from AWS transcribe is replaced by STT_OUTPUT_CLEAN for use by AWS translate (for obvious performance reasons). For the same reason, a clean subtitle file is provided for the translated file. The two files stt_output_clean.txt and srt_translation_output.srt are preloaded with data contained in the website folder when the project is deployed using Gradle.
+1. Clone repo from that branch and gradlew deploy from that directory in your local repo.
+2. Full demo: AWS transcribe + translate English to French) + subtitles (SRT + VTT for the HTML5 media player) + celebrity identification + emotions + text-to-Speech using Polly and AZURE all metadata, incl. transcribe and celebrity identification. STT benchmarking is implemented on both branches.
+3. The full experience works only for video 2015_GF_ORF_00_18_09_conv.mp4 to be copied from the mcma media repository into the upload repository on AWS S3.
+4. Translation requires a correct transcription output file. The reference transcription is provided for 2015_GF_ORF_00_18_09_conv.mp4. There is no editor in the demo and the file is preloaded and used when appropriate as the workflow executes. For instance, STT_OUTPUT from AWS transcribe is replaced by STT_OUTPUT_CLEAN for use by AWS translate (for obvious performance reasons). For the same reason, a clean subtitle file is provided for the translated file. The two files stt_output_clean.txt and srt_translation_output.srt are preloaded with data contained in the website folder when the project is deployed using Gradle.
 
-Setup procedure
+5. Setup procedure
 * Clone this repository to your local harddrive: Cmd -> “git clone https://github.com/ebu/mcma-projects or from the repo online and /or using the github app.
 * Navigate to the multi-cloud-ai-workflow folder.
 * Select the azure_sttbenchmarking branch
