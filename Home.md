@@ -45,8 +45,11 @@ Setup procedure
 * Add the following information to the created file and update the parameter values reflecting your AWS account and Azure account
 `
 environmentName=ch.ebu.mcma.1
+
 environmentType=ibc
+
 awsAccountId=xxxxxxxxxxx
+
 awsAccessKey=yyyyyyyyyyy
 awsSecretKey=zzzzzzzzzz
 awsRegion=eu-west-1
