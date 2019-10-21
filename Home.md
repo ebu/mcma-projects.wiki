@@ -131,7 +131,7 @@ a)	createDubbingSrt: adding dubbed audio and subtitle srt track to source video
 b)	detect-celebrities: detecting celebrities using the aws.rekognition service -> celebrity recognition
 c)	detect-emotions: detecting emotions using the aws.rekognition service -> face detection
 d)	translate-text: Translation service from STT output (clean) to translation text
-e)	validate-speech-to-text: use EBU STT benchmarking toolset to evaluate the result of STT vs. a corrected clean output
+e)	validate-speech-to-text: use EBU STT benchmarking toolset to evaluate the result of STT vs. a preloaded reference clean output
 2.	Services with additional process and sns triggers (monitoring asynchronous processes)
 a)	Process-reko-results: special case of processing aws.rekognition results in a separate process
 3.	Services with additional process and s3 triggers  (monitoring asynchronous processes) / call service and get output from service / trigger process of the results.
