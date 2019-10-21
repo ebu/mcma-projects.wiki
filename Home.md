@@ -119,7 +119,7 @@ The code found in 02-extract-speech-to-text/src/index is similar in all job desc
 * Update multi-cloud-ai-workflow/workflows/build.gradle with new steps
 
 
-### II - Service definition
+### II - Definition of the service associated with the job
 
 •	If new group of services (e.g. like ame-service, aws-ai-service, azure-ai-service), declare new xxx-service.tf file under deployment/services/ xxx-service.tf -> e.g. duplicate Azure service declaration for Google and IBM
 •	Services are defined in mutli-cloud-ai-workflow/services
