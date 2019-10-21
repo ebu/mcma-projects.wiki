@@ -87,9 +87,12 @@ AzureApiUrl=https://api.videoindexer.aiSave the file.
 * Cloudwatch to visualise logs
 * Workflow step logs (step logs identified by the step number and service logs: e.g. ibc-aws-ai-service-worker
 
-**7. Updating workflow with new service**: job description and call, service, job results and deployment
+**7. Updating workflow with new service**: describe job and initiate call, run service, register job results and deploy
 
-### JOB DECRIPTION AND CALL: Define a workflow step, which will initiate a call to a service (e.g. AWS STT or a service deployed under AWS ECS, etc. -> in mcma, these initiators are number as even steps (2,4,6…) -> except for validate-speech-to-text for which the initiator is step 31
+### Workflow step "job description and call" 
+
+
+Define a workflow step, which will initiate a call to a service (e.g. AWS STT or a service deployed under AWS ECS , etc. -> in mcma, these initiators are number as even steps (2,4,6…) -> except for validate-speech-to-text for which the initiator is step 31
 •	Go to your local github repository, create a branch for your own development and go to multi-cloud-ai-workflow/ai(if working on new ai services)
 •	Copy and paste any of the existing even steps (full directory). 02-extract-speech-to-text represents a basic structure. Renumber (MUST start with a unique 2 digit number)
 •	Open src/index.js to customise the code
