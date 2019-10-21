@@ -17,7 +17,7 @@ If needed add to System environment variables:
 * Cmd -> node –version Node.js version 8.10.0
 * Cmd -> npm –version  Npm version v5.6.0
 * if no answer Cmd -> where npm (should be under nodejs). If modules empty: there can be installation issues.
-* Cmd -> nvm use 8.10.0 to use this version ()REQUIRED)
+* Cmd -> nvm use 8.10.0 to use this version (REQUIRED)
 	
 4. Github e.g. from gitforwindows.org 
 * Cmd -> “git clone https://github.com/ebu/mcma-projects 
