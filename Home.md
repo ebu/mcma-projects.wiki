@@ -74,15 +74,10 @@ AzureApiUrl=https://api.videoindexer.aiSave the file.
 `
 
 * Open command line in multi-cloud-ai-workflow folder.
-
 * Execute gradlew deploy and let it run. This can take a few minutes. (Execute gradlew destroy to uninstall e.g. if demo is not used)
-
 * If no error has occurred until now you have successfully setup the infrastructure in your AWS cloud. Go to https://aws.amazon.com/console/ and sign with AWSAccountID above (IAM user name =”admin” + pwd=”F1m$”) in to see your cloud infrastructure. In case you do have errors it may be that your environmentName is either too long or not unique enough to guarantee unique names for your cloud resources e.g. bucket names.
-
 * The URL to the demo app is provided in the terminal during the deploy process -> see website_url -> copy and paste in browser
-
 * Without EC2: go to content preloaded in S3 bucket “mcma-media-files” and copy and paste from there to the “upload” repository.
-
 * website_url = https://s3-eu-west-1.amazonaws.com/ch.ebu.mcma.1.eu-west-1.ibc.website/index.html after deployment
 
 **6. AWS Console key services**
@@ -92,9 +87,7 @@ AzureApiUrl=https://api.videoindexer.aiSave the file.
 * Cloudwatch to visualise logs
 * Workflow step logs (step logs identified by the step number and service logs: e.g. ibc-aws-ai-service-worker
 
-**7. Updating workflow with new service**
-
-Each new process basically requires to setup 4 steps (job description and call, service, job results and deployment):
+**7. Updating workflow with new service**: job description and call, service, job results and deployment
 
 JOB INITIATOR: Define a workflow step, which will initiate a call to a service (e.g. AWS STT or a service deployed under AWS ECS, etc. -> in mcma, these initiators are number as even steps (2,4,6…) -> except for validate-speech-to-text for which the initiator is step 31
 •	Go to your local github repository, create a branch for your own development and go to multi-cloud-ai-workflow/ai(if working on new ai services)
