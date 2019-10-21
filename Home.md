@@ -121,10 +121,11 @@ The code found in 02-extract-speech-to-text/src/index is similar in all job desc
 
 ### II - Definition of the service associated with the job
 
-•	If new group of services (e.g. like ame-service, aws-ai-service, azure-ai-service), declare new xxx-service.tf file under deployment/services/ xxx-service.tf -> e.g. duplicate Azure service declaration for Google and IBM
-•	Services are defined in mutli-cloud-ai-workflow/services
-•	Services have been arranged in different clusters like the aws-ai-service group, which we recommend to use when adding new aws ai services
-•	When do you want to create and use a service? basically anytime you want to access and use an ai tool such as below
+* If new group of services (e.g. like ame-service, aws-ai-service, azure-ai-service), declare new xxx-service.tf file under deployment/services/xxx-service.tf -> e.g. duplicate Azure service declaration for Google and IBM
+* Services are defined in mutli-cloud-ai-workflow/services
+* Services have been arranged in different clusters like the aws-ai-service group, which we recommend to use when adding new aws ai services
+* When do you want to create and use a service? Basically anytime you want to access and use an ai tool such as below:
+
 1.	Simple services without triggers
 a)	createDubbingSrt: adding dubbed audio and subtitle srt track to source video
 b)	detect-celebrities: detecting celebrities using the aws.rekognition service -> celebrity recognition
