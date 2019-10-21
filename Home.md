@@ -139,16 +139,16 @@ a)	Ssml-text-to-speech: generating mp3 file from a SSML marked text file fed to 
 b)	Text-to-Speech: generating mp3 file using polly and text from translation
 c)	Tokenized-Text-To-Speech: extract speechmarks per sentence and generate SSML file for Polly 
 d)	Transcribe-audio: speech to text
-•	To create a new service: HINT: take a look at services that may be similar to what you want to do and replicate/customize code
-1.	Go to mutli-cloud-ai-workflow/services/(aws-ai-service)/worker/src/profiles
-2.	Select and exiting service as a template (looking at the list of services above can give an idea to start with one or another, which can be modified any time, anyway, copy and paste, rename…
-3.	Update the declarations and code to adapt the service to your needs after the necessary initialisation of the jobInput common to all services and giving access to data from the job creation
-4.	It is vital to give a xxxservice.profileName and declare the module functions into the module.exports.
-5.	Do not forget to update dependency declarations in each concerned service’s package.json
-6.	Next step consists of updating the index.js under worker/src: define the  dependencies, addProfiles and handleOperations as appropriate
-7.	Update the s3-trigger (beware of the patterns and the note on how to EXTRACT UUID FROM FILENAME!!) and sns-trigger files
+* To create a new service: HINT: take a look at services that may be similar to what you want to do and replicate/customize code
+1. Go to mutli-cloud-ai-workflow/services/(aws-ai-service)/worker/src/profiles
+2. Select and exiting service as a template (looking at the list of services above can give an idea to start with one or another, which can be modified any time, anyway, copy and paste, rename…
+3. Update the declarations and code to adapt the service to your needs after the necessary initialisation of the jobInput common to all services and giving access to data from the job creation
+4. It is vital to give a xxxservice.profileName and declare the module functions into the module.exports.
+5. Do not forget to update dependency declarations in each concerned service’s package.json
+6. Next step consists of updating the index.js under worker/src: define the  dependencies, addProfiles and handleOperations as appropriate
+7. Update the s3-trigger (beware of the patterns and the note on how to EXTRACT UUID FROM FILENAME!!) and sns-trigger files
 
-###III.	REGISTER JOB OUPUT – manage results
+###III.	REGISTER JOB OUTPUT RESULTS
 1.	Each register step follows the same pattern
 a)	Get the data / resources files coming as output from the service
 b)	Consolidate resources as files at chosen locations and associations of the essences as locators in bmContent and provide httpEndpoints
