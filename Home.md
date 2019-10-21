@@ -56,7 +56,7 @@ awsSecretKey=zzzzzzzzzz
 
 awsRegion=eu-west-1
 
-awsInstanceType=t2.micro````````
+awsInstanceType=t2.micro
 
 awsInstanceCount=1
 
