@@ -31,38 +31,36 @@ See the Terraform website (Create directory c:\terraform move zip’s terraform.
 
 8. Azure video indexer account, a free account can be used for testing. Follow these instructions: https://docs.microsoft.com/en-us/azure/cognitive-services/video-indexer/video-indexer-use-apis
 
-## FULL DEMO EXPERIENCE FROM the AZURE_STTBENCHMARKING BRANCH 
+## FULL DEMO EXPERIENCE FROM THE AZURE_STTBENCHMARKING BRANCH 
 * Clone repo from that branch and gradlew deploy from that directory in your local repo.
-* Full demo with AWS and AZURE, incl. celebrity identification and emotions, text-to-speech, translation into French and subtitles (SRT + VTT for the HTML5 media player) and text-to-speech using AWS Polly
+* Full demo: AWS transcribe + translate English to French) + subtitles (SRT + VTT for the HTML5 media player) + celebrity identification + emotions + text-to-Speech using Polly and AZURE all metadata, incl. transcribe and celebrity identification. STT benchmarking is implemented on both branches.
 * The full experience works only for video 2015_GF_ORF_00_18_09_conv.mp4 to be copied from the mcma media repository into the upload repository on AWS S3.
-* The workflow requires manual editing/corrections of the output from the transcription tools (AWS, Azure, Google, etc.). The reference transcription has been provided for 2015_GF_ORF_00_18_09_conv.mp4. There is no editor in the demo and the file is preloaded and used when appropriate as the workflow executes. For instance, STT_OUTPUT from AWS transcribe is replaced by STT_OUTPUT_CLEAN for use by AWS translate (for obvious performance reasons). 
- 
--	stt_output_clean.txt is preloaded  on github under website/assets/stt and accessed from there 
--	srt_translation_output.srt will be preloaded on github  under website/assets/srt and moved to the tempbucket before calling the lambda where it is used.
+* Translation requires a correct transcription output file. The reference transcription is provided for 2015_GF_ORF_00_18_09_conv.mp4. There is no editor in the demo and the file is preloaded and used when appropriate as the workflow executes. For instance, STT_OUTPUT from AWS transcribe is replaced by STT_OUTPUT_CLEAN for use by AWS translate (for obvious performance reasons). For the same reason, a clean subtitle file is provided for the translated file. The two files stt_output_clean.txt and srt_translation_output.srt are preloaded with data contained in the website folder when the project is deployed using Gradle.
 
 Setup procedure
-1.	Clone this repository to your local harddrive: Cmd -> “git clone https://github.com/ebu/mcma-projects
-2.	Navigate to the multi-cloud-ai-workflow folder.
-3.	Create file named gradle.properties
-4.	Add the following information to the created file and update the parameter values reflecting your AWS account and Azure account
+* Clone this repository to your local harddrive: Cmd -> “git clone https://github.com/ebu/mcma-projects
+* Navigate to the multi-cloud-ai-workflow folder.
+* Navigate to the azure_sttbenchmarking branch
+* Create file named gradle.properties
+* Add the following information to the created file and update the parameter values reflecting your AWS account and Azure account
 environmentName=ch.ebu.mcma.1
 environmentType=ibc
-awsAccountId=365428231205
-awsAccessKey=AKIAJEXTVIX2S6OC57EA
-awsSecretKey=DnLHpwJ7ZPA9AQgg4gtulSduG+dAn0cRilMPoZ8F
+awsAccountId=xxxxxxxxxxx
+awsAccessKey=yyyyyyyyyyy
+awsSecretKey=zzzzzzzzzz
 awsRegion=eu-west-1
 awsInstanceType=t2.micro
 awsInstanceCount=1
 AzureLocation=trial
-AzureAccountID=e7d1574c-b599-4699-a568-66481eb9272f
-AzureSubscriptionKey=2efcb88211194725bdfba3936f43c032
+AzureAccountID=aaaaaaaaaaa
+AzureSubscriptionKey=bbbbbbbbbbbb
 AzureApiUrl=https://api.videoindexer.aiSave the file.
-5.	Open command line in multi-cloud-ai-workflow folder.
-6.	Execute gradlew deploy and let it run. This can take a few minutes. (Execute gradlew destroy to uninstall e.g. if demo is not used)
-7.	If no errors have occured until now you have successfully setup the infrastructure in your AWS cloud. Go to https://aws.amazon.com/console/ and sign with AWSAccountID above (IAM user name =”admin” + pwd=”F1m$”) in to see your cloud infrastructure. In case you do have errors it may be that your environmentName is either too long or not unique enough to guarantee unique names for your cloud resources e.g. bucket names.
-8.	The URL to the demo app is provided in the terminal during the deploy process -> see website_url -> copy and paste in browser
-9.	With EC-2: use app to upload content on S3 -> uploads
-10.	Without EC2: upload content to “mcma-media-files” in S3 busket and then copy and paste from there to the “upload” repository.
+
+*Open command line in multi-cloud-ai-workflow folder.
+* Execute gradlew deploy and let it run. This can take a few minutes. (Execute gradlew destroy to uninstall e.g. if demo is not used)
+* If no error has occurred until now you have successfully setup the infrastructure in your AWS cloud. Go to https://aws.amazon.com/console/ and sign with AWSAccountID above (IAM user name =”admin” + pwd=”F1m$”) in to see your cloud infrastructure. In case you do have errors it may be that your environmentName is either too long or not unique enough to guarantee unique names for your cloud resources e.g. bucket names.
+* The URL to the demo app is provided in the terminal during the deploy process -> see website_url -> copy and paste in browser
+* Without EC2: upload content to “mcma-media-files” in S3 busket and then copy and paste from there to the “upload” repository.
 •	Cd Users\Evain\Documents\GitHub\mcma-projects\multi-cloud-ai-workflow -> Individual user’s local github repo. 
 •	website_url = https://s3-eu-west-1.amazonaws.com/ch.ebu.mcma.1.eu-west-1.ibc.website/index.html
 •	Media on S3 -> copy content from mcma-media files into ch.ebu.mcma…upload and run workflow 
