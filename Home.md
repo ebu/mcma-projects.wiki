@@ -150,26 +150,24 @@ d)	Transcribe-audio: speech to text
 7. Update the s3-trigger (beware of the patterns and the note on how to EXTRACT UUID FROM FILENAME!!) and sns-trigger files
 
 ### III.	REGISTER JOB OUTPUT RESULTS
-1.	Each register step follows the same pattern
-a)	Get the data / resources files coming as output from the service
-b)	Consolidate resources as files at chosen locations and associations of the essences as locators in bmContent and provide httpEndpoints
-c)	Copy data to bmContent properties when applicable
-d)	Etc.
-2.	Update multi-cloud-ai-workflow/settings.gradle with new steps
-3.	Update multi-cloud-ai-workflow/workflows/build.gradle with new steps
+* Each register step follows the same pattern
+1. Get the data / resources files coming as output from the service
+2. Consolidate resources as files at chosen locations and associations of the essences as locators in bmContent and provide httpEndpoints
+3. Copy data to bmContent properties when applicable
+4. Etc.
+* Update multi-cloud-ai-workflow/settings.gradle with new steps
+* Update multi-cloud-ai-workflow/workflows/build.gradle with new steps
 
-###IV.	DEPLOYMENT USING TERRAFORM
+### IV.	DEPLOYMENT USING TERRAFORM
 * Update multi-cloud-ai-workflow/deployment/registry/src/index
 1. Add new JOB_PROFILES
 2. Update the definition of the createServices function
-
 * Update multi-cloud-ai-workflow/deployment/services (see above)
-
 * Update 
 1. multi-cloud-ai-workflow/deployment/workflows/ai.tf and define new step functions
 2. multi-cloud-ai-workflow/deployment/workflows/ai.json and update the “lambdas for AI workflow” definition by mimicking existing structures – do not forget the “AI workflow” vars at the end of the file
 
-###V.	TEST
+### V. TEST
 1. Gradlew deploy
 2. Copy and paste website url in browser
 3. Select video (if not available, go to AWS console and upload/copy video to the upload bucket)
