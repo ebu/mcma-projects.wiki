@@ -1,9 +1,9 @@
 # MCMA DEMO LIVING DOCUMENTATION
 
 ## MCMA DEMO DEPENDENCIES
-1. Node.js v8.10.0 installed and accessible in PATH. Recommended is to use a node version manager, which allows you to quickly switch between node versions (see more info at nvm-windows for windows support or nvm for Mac OS and Linux support). Note: lambdas can be associated with different versions of NodeJs to meet the requirements of specific libraries. 
+**1. Node.js v8.10.0** installed and accessible in PATH. Recommended is to use a node version manager, which allows you to quickly switch between node versions (see more info at nvm-windows for windows support or nvm for Mac OS and Linux support). Note: lambdas can be associated with different versions of NodeJs to meet the requirements of specific libraries. 
 
-2. Install nvm-windows from https://github.com/coreybutler/nvm-windows/releases -> nvmsetup.zip/nvm-setup.exe
+**2. Install nvm-windows** from https://github.com/coreybutler/nvm-windows/releases -> nvmsetup.zip/nvm-setup.exe
 * Cmd -> nvm –version
 * Cmd -> where nvm
 
@@ -12,32 +12,32 @@ If needed add to System environment variables:
 * NVM SYM_LINK              ...\Program Files\nodejs
 * RESTART IF NEEDED
 
-3. Check AWS runtime versions for compatibility: https://github.com/coreybutler/nvm-windows/releases 
+**3. Check AWS runtime versions** for compatibility: https://github.com/coreybutler/nvm-windows/releases 
 * Cmd -> nvm install 8.10.0 (current version supported by AWS)
 * Cmd -> node –version Node.js version 8.10.0
 * Cmd -> npm –version  Npm version v5.6.0
 * if no answer Cmd -> where npm (should be under nodejs). If modules empty: there can be installation issues.
 * Cmd -> nvm use 8.10.0 to use this version (REQUIRED)
 	
-4. Github e.g. from gitforwindows.org 
+**4. Github** e.g. from gitforwindows.org 
 * Cmd -> “git clone https://github.com/ebu/mcma-projects 
 
-5. Latest version of Terraform and available in PATH. 
+**5. Latest version of Terraform** and available in PATH. 
 See the Terraform website (Create directory c:\terraform move zip’s terraform.exe in this directory and Update PATH environment variable with  c:\terraform)
 
-6. Java JRE or JDK 1.8 or higher to run Gradle build and deploy scripts
+**6. Java JRE or JDK 1.8 or higher** to run Gradle build and deploy scripts
 
-7. Create AWS account
+**7. Create AWS account**
 
-8. Azure video indexer account, a free account can be used for testing. Follow these instructions: https://docs.microsoft.com/en-us/azure/cognitive-services/video-indexer/video-indexer-use-apis
+**8. Azure video indexer account**, a free account can be used for testing. Follow these instructions: https://docs.microsoft.com/en-us/azure/cognitive-services/video-indexer/video-indexer-use-apis
 
 ## FULL DEMO EXPERIENCE FROM THE AZURE_STTBENCHMARKING BRANCH 
-1. Clone repo from that branch and gradlew deploy from that directory in your local repo.
-2. Full demo: AWS transcribe + translate English to French) + subtitles (SRT + VTT for the HTML5 media player) + celebrity identification + emotions + text-to-Speech using Polly and AZURE all metadata, incl. transcribe and celebrity identification. STT benchmarking is implemented on both branches.
-3. The full experience works only for video 2015_GF_ORF_00_18_09_conv.mp4 to be copied from the mcma media repository into the upload repository on AWS S3.
-4. Translation requires a correct transcription output file. The reference transcription is provided for 2015_GF_ORF_00_18_09_conv.mp4. There is no editor in the demo and the file is preloaded and used when appropriate as the workflow executes. For instance, STT_OUTPUT from AWS transcribe is replaced by STT_OUTPUT_CLEAN for use by AWS translate (for obvious performance reasons). For the same reason, a clean subtitle file is provided for the translated file. The two files stt_output_clean.txt and srt_translation_output.srt are preloaded with data contained in the website folder (respectively in the asset stt and srt folders) when the project is deployed using Gradle.
+**1. Clone repo** from that branch and gradlew deploy from that directory in your local repo.
+**2. Full demo:** AWS transcribe + translate English to French) + subtitles (SRT + VTT for the HTML5 media player) + celebrity identification + emotions + text-to-Speech using Polly and AZURE all metadata, incl. transcribe and celebrity identification. STT benchmarking is implemented on both branches.
+**3. Video: **The full experience works only for video 2015_GF_ORF_00_18_09_conv.mp4 to be copied from the mcma media repository into the upload repository on AWS S3.
+**4. Translation** requires a correct transcription output file. The reference transcription is provided for 2015_GF_ORF_00_18_09_conv.mp4. There is no editor in the demo and the file is preloaded and used when appropriate as the workflow executes. For instance, STT_OUTPUT from AWS transcribe is replaced by STT_OUTPUT_CLEAN for use by AWS translate (for obvious performance reasons). For the same reason, a clean subtitle file is provided for the translated file. The two files stt_output_clean.txt and srt_translation_output.srt are preloaded with data contained in the website folder (respectively in the asset stt and srt folders) when the project is deployed using Gradle.
 
-5. Setup procedure
+**5. Setup procedure**
 * Clone this repository to your local harddrive: Cmd -> “git clone https://github.com/ebu/mcma-projects or from the repo online and /or using the github app.
 * Navigate to the multi-cloud-ai-workflow folder.
 * Select the azure_sttbenchmarking branch
@@ -78,14 +78,15 @@ AzureApiUrl=https://api.videoindexer.aiSave the file.
 
 * website_url = https://s3-eu-west-1.amazonaws.com/ch.ebu.mcma.1.eu-west-1.ibc.website/index.html after deployment
 
-6. AWS Console key services
+**6. AWS Console key services**
 * S3 to monitor and manage the storage buckets
 * ECS to monitor tasks of docker services (e.g. sttbenchmarking)
 * Step functions to visualise workflows 
 * Cloudwatch to visualise logs
 * Workflow step logs (step logs identified by the step number and service logs: e.g. ibc-aws-ai-service-worker
 
-7 Updating workflow with new service
+**7 Updating workflow with new service**
+
 Each new process basically requires to setup 4 steps (call, service, results and deployment):
 I.	JOB INITIATOR: Define a workflow step, which will initiate a call to a service (e.g. AWS STT or a service deployed under AWS ECS, etc. -> in mcma, these initiators are number as even steps (2,4,6…) -> except for validate-speech-to-text for which the initiator is step 31
 •	Go to your local github repository, create a branch for your own development and go to multi-cloud-ai-workflow/ai(if working on new ai services)
