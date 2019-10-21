@@ -88,7 +88,7 @@ Save the file.
 * Cloudwatch to visualise logs
 * Workflow step logs (step logs identified by the step number and service logs: e.g. ibc-aws-ai-service-worker
 
-## Updating workflow with new service: I/describe job and initiate call, II/run service, III/register job results and deploy
+## UPDATING WORKFLOW WITH NEW SERVICE
 
 ### I - Workflow step "job description and call" 
 
