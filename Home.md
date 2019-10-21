@@ -46,6 +46,7 @@ See the Terraform website (Create directory c:\terraform move zip’s terraform.
 * Select the azure_sttbenchmarking branch
 * Create file named gradle.properties
 * Add the following information to the created file and update the parameter values reflecting your AWS account and Azure account
+
 `
 environmentName=ch.ebu.mcma.1
 
@@ -72,7 +73,6 @@ AzureSubscriptionKey=bbbbbbbbbbbb
 AzureApiUrl=https://api.videoindexer.aiSave the file.
 
 `
-
 * Open command line in multi-cloud-ai-workflow folder.
 * Execute gradlew deploy and let it run. This can take a few minutes. (Execute gradlew destroy to uninstall e.g. if demo is not used)
 * If no error has occurred until now you have successfully setup the infrastructure in your AWS cloud. Go to https://aws.amazon.com/console/ and sign with AWSAccountID above (IAM user name =”admin” + pwd=”F1m$”) in to see your cloud infrastructure. In case you do have errors it may be that your environmentName is either too long or not unique enough to guarantee unique names for your cloud resources e.g. bucket names.
