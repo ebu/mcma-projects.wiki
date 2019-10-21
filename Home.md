@@ -91,8 +91,17 @@ AzureApiUrl=https://api.videoindexer.aiSave the file.
 
 ### Workflow step "job description and call" 
 
+* Goal: define a new workflow step, which will initiate a call to a service (e.g. AWS STT or a service deployed under AWS ECS like STTBenchmarking , etc.). 
+* See how steps are numbered in the existing code:
 
-Define a workflow step, which will initiate a call to a service (e.g. AWS STT or a service deployed under AWS ECS , etc. -> in mcma, these initiators are number as even steps (2,4,6…) -> except for validate-speech-to-text for which the initiator is step 31
+`
+Workflow step X - job description and call
+Service 
+Workflow step X+1 - register job results
+`
+
+
+
 •	Go to your local github repository, create a branch for your own development and go to multi-cloud-ai-workflow/ai(if working on new ai services)
 •	Copy and paste any of the existing even steps (full directory). 02-extract-speech-to-text represents a basic structure. Renumber (MUST start with a unique 2 digit number)
 •	Open src/index.js to customise the code
