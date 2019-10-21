@@ -45,9 +45,9 @@ See the Terraform website (Create directory c:\terraform move zip’s terraform.
 * Navigate to the multi-cloud-ai-workflow folder.
 * Select the azure_sttbenchmarking branch
 * Create file named gradle.properties
-* Add the following information to the created file and update the parameter values reflecting your AWS account and Azure account
-
+* Add the following information to the created file and update the parameter values reflecting your AWS account and Azure account.
 `
+
 environmentName=ch.ebu.mcma.1
 
 environmentType=ibc
