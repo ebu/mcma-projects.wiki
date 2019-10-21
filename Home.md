@@ -70,7 +70,9 @@ AzureAccountID=aaaaaaaaaaa
 
 AzureSubscriptionKey=bbbbbbbbbbbb
 
-AzureApiUrl=https://api.videoindexer.aiSave the file.
+AzureApiUrl=https://api.videoindexer.ai
+
+Save the file.
 `
 * Open command line in multi-cloud-ai-workflow folder.
 * Execute gradlew deploy and let it run. This can take a few minutes. (Execute gradlew destroy to uninstall e.g. if demo is not used)
