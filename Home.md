@@ -89,11 +89,10 @@ AzureApiUrl=https://api.videoindexer.aiSave the file.
 
 **7. Updating workflow with new service**: describe job and initiate call, run service, register job results and deploy
 
-### Workflow step "job description and call" 
+### I - Workflow step "job description and call" 
 
 * Goal: define a new workflow step, which will initiate a call to a service (e.g. AWS STT or a service deployed under AWS ECS like STTBenchmarking , etc.). 
-* See how steps are numbered in the existing code:
-`
+* See how steps are numbered in the existing code:`
 
 Workflow step X - job description and call
 
@@ -120,7 +119,7 @@ The code found in 02-extract-speech-to-text/src/index is similar in all job desc
 * Update multi-cloud-ai-workflow/workflows/build.gradle with new steps
 
 
-### Service definition
+### II - Service definition
 
 •	If new group of services (e.g. like ame-service, aws-ai-service, azure-ai-service), declare new xxx-service.tf file under deployment/services/ xxx-service.tf -> e.g. duplicate Azure service declaration for Google and IBM
 •	Services are defined in mutli-cloud-ai-workflow/services
@@ -148,7 +147,7 @@ d)	Transcribe-audio: speech to text
 6.	Next step consists of updating the index.js under worker/src: define the  dependencies, addProfiles and handleOperations as appropriate
 7.	Update the s3-trigger (beware of the patterns and the note on how to EXTRACT UUID FROM FILENAME!!) and sns-trigger files
 
-III.	REGISTER JOB OUPUT – manage results
+###III.	REGISTER JOB OUPUT – manage results
 1.	Each register step follows the same pattern
 a)	Get the data / resources files coming as output from the service
 b)	Consolidate resources as files at chosen locations and associations of the essences as locators in bmContent and provide httpEndpoints
@@ -157,7 +156,7 @@ d)	Etc.
 2.	Update multi-cloud-ai-workflow/settings.gradle with new steps
 3.	Update multi-cloud-ai-workflow/workflows/build.gradle with new steps
 
-IV.	DEPLOYMENT USING TERRAFORM
+###IV.	DEPLOYMENT USING TERRAFORM
 1.	Update multi-cloud-ai-workflow/deployment/registry/src/index
 a)	Add new JOB_PROFILES
 b)	Update the definition of the createServices function
@@ -166,14 +165,14 @@ b)	Update the definition of the createServices function
 a)	multi-cloud-ai-workflow/deployment/workflows/ai.tf and define new step functions
 b)	multi-cloud-ai-workflow/deployment/workflows/ai.json and update the “lambdas for AI workflow” definition by mimicking existing structures – do not forget the “AI workflow” vars at the end of the file
 
-V.	TEST
+###V.	TEST
 1.	Gradlew deploy
 2.	Copy and paste website url in browser
 3.	Select video (if not available, go to AWS console and upload/copy video to the upload bucket)
 4.	Run workflow (name and description are required) – if workflow is validated, click on “goto workflow”.
 5.	In case of doubt, monitor progress from AWS console -> step function, could watch, etc.
 
-VI.	ADDITIONAL INFORMATION 
+###VI.	ADDITIONAL INFORMATION 
 1.	Deploy service on ECS from docker image
 a)	Example of service: sttBenchmarking from https://benchmarkstt.readthedocs.io/en/latest/INSTALL.html -> docker -> 
 b)	Better OS -> MAC OS
