@@ -96,8 +96,11 @@ AzureApiUrl=https://api.videoindexer.aiSave the file.
 
 `
 Workflow step X - job description and call
-Service 
+
+Service associated to the job 
+
 Workflow step X+1 - register job results
+
 `
 
 
