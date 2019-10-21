@@ -100,7 +100,6 @@ Workflow step X - job description and call
 Service associated to the job 
 
 Workflow step X+1 - register job results
-
 `
 * Go to your local github repository, create a branch for your own development and go to multi-cloud-ai-workflow/ai (if working on new ai services)
 * Copy and paste any of the existing steps (full directory). For instance, 02-extract-speech-to-text represents a basic structure. Renumber (MUST start with a unique **2** digit number)
