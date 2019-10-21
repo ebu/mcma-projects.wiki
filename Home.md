@@ -111,7 +111,7 @@ The index.js code is split in two sections:
 
 - The export.handler (lambda function handler), which will handle the job profile and from where the job will be created/started.
 
-The job definition is to be adapted to your needs and preferences, in particular input and output locators. Look at other job definitions in other even steps to see how locators (bucket and keyprefix) can also be used for input files. The keyprefix defines a directory. The filename will be define in the service (see below). 
+The job definition is to be adapted to your needs and preferences, in particular input and output locators. Look at other job definitions in other even steps to see how locators (bucket and keyprefix) can also be used for input files. The keyprefix defines a directory. The filename will be defined in the service (see below). 
 
 The code found in 02-extract-speech-to-text/src/index is similar in all job description and call steps. 
 
