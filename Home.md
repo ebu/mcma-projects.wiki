@@ -93,8 +93,8 @@ AzureApiUrl=https://api.videoindexer.aiSave the file.
 
 * Goal: define a new workflow step, which will initiate a call to a service (e.g. AWS STT or a service deployed under AWS ECS like STTBenchmarking , etc.). 
 * See how steps are numbered in the existing code:
-
 `
+
 Workflow step X - job description and call
 
 Service associated to the job 
@@ -102,17 +102,21 @@ Service associated to the job
 Workflow step X+1 - register job results
 
 `
+* Go to your local github repository, create a branch for your own development and go to multi-cloud-ai-workflow/ai (if working on new ai services)
+* Copy and paste any of the existing steps (full directory). For instance, 02-extract-speech-to-text represents a basic structure. Renumber (MUST start with a unique **2** digit number)
+* Open src/index.js and customize the code
+
+The code is split in two sections:
+
+- Declaration of variables, functions, AWS utilities and repository buckets (e.g. the TempBucket but also possible the WebsiteBucket, etc.). The JOB_PROFILE_NAME is the link to the service (explained later). JOB_RESULT_PREFIX defines the repository where results (e.g. data files) will be returned under the output location bucket defined in the call. Some functions may require java script libraries to be declared in the package.json file with references to aws, local or npm packages (https://www.npmjs.com/)
+
+- The export.handler (lambda function handler), which will handle the job profile and from where the job will be created/started.
+
+- The job definition is to be adapted to your needs and preferences, in particular input and output locators. Look at other job definitions in other even steps to see how locators (bucket and keyprefix) can also be used for input files. The keyprefix defines a directory. The filename will be define in the service (see below). 
+
+- The code found in 02-extract-speech-to-text/src/index is similar in all job description and call steps. 
 
 
-
-•	Go to your local github repository, create a branch for your own development and go to multi-cloud-ai-workflow/ai(if working on new ai services)
-•	Copy and paste any of the existing even steps (full directory). 02-extract-speech-to-text represents a basic structure. Renumber (MUST start with a unique 2 digit number)
-•	Open src/index.js to customise the code
-o	The code is split in two sections
-	Declaration of variables, functions, AWS utilities and repository buckets (e.g. the TempBucket but also possible the WebsiteBucket, etc.). The JOB_PROFILE_NAME is the link to the service (explained later). JOB_RESULT_PREFIX defines the repository where results (e.g. data files) will be returned under the output location bucket defined in the call. Some functions may require java script libraries to be declared in the package.json file with references to aws, local or npm packages (https://www.npmjs.com/)
-	The export.handler (lambda function handler), which will handle the job profile and from where the job will be created/started.
-	The job definition is to be adapted to your needs and preferences, in particular input and output locators. Look at other job definitions in other even steps to see how locators (bucket and keyprefix) can also be used for input files. The keyprefix defines a directory. The filename will be define in the service (see below). 
-	The code found in 02-extract-speech-to-text/src/index is similar in all job initiation (even) steps. 
 •	Update multi-cloud-ai-workflow/settings.gradle with new steps
 •	Update multi-cloud-ai-workflow/workflows/build.gradle with new steps
 II.	SERVICE
