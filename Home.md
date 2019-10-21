@@ -106,20 +106,22 @@ Workflow step X+1 - register job results
 * Copy and paste any of the existing steps (full directory). For instance, 02-extract-speech-to-text represents a basic structure. Renumber (MUST start with a unique **2** digit number)
 * Open src/index.js and customize the code
 
-The code is split in two sections:
+The index.js code is split in two sections:
 
 - Declaration of variables, functions, AWS utilities and repository buckets (e.g. the TempBucket but also possible the WebsiteBucket, etc.). The JOB_PROFILE_NAME is the link to the service (explained later). JOB_RESULT_PREFIX defines the repository where results (e.g. data files) will be returned under the output location bucket defined in the call. Some functions may require java script libraries to be declared in the package.json file with references to aws, local or npm packages (https://www.npmjs.com/)
 
 - The export.handler (lambda function handler), which will handle the job profile and from where the job will be created/started.
 
-- The job definition is to be adapted to your needs and preferences, in particular input and output locators. Look at other job definitions in other even steps to see how locators (bucket and keyprefix) can also be used for input files. The keyprefix defines a directory. The filename will be define in the service (see below). 
+The job definition is to be adapted to your needs and preferences, in particular input and output locators. Look at other job definitions in other even steps to see how locators (bucket and keyprefix) can also be used for input files. The keyprefix defines a directory. The filename will be define in the service (see below). 
 
-- The code found in 02-extract-speech-to-text/src/index is similar in all job description and call steps. 
+The code found in 02-extract-speech-to-text/src/index is similar in all job description and call steps. 
+
+* Update multi-cloud-ai-workflow/settings.gradle with new steps
+* Update multi-cloud-ai-workflow/workflows/build.gradle with new steps
 
 
-•	Update multi-cloud-ai-workflow/settings.gradle with new steps
-•	Update multi-cloud-ai-workflow/workflows/build.gradle with new steps
-II.	SERVICE
+### Service definition
+
 •	If new group of services (e.g. like ame-service, aws-ai-service, azure-ai-service), declare new xxx-service.tf file under deployment/services/ xxx-service.tf -> e.g. duplicate Azure service declaration for Google and IBM
 •	Services are defined in mutli-cloud-ai-workflow/services
 •	Services have been arranged in different clusters like the aws-ai-service group, which we recommend to use when adding new aws ai services
