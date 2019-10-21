@@ -38,7 +38,7 @@ See the Terraform website (Create directory c:\terraform move zip’s terraform.
 * Translation requires a correct transcription output file. The reference transcription is provided for 2015_GF_ORF_00_18_09_conv.mp4. There is no editor in the demo and the file is preloaded and used when appropriate as the workflow executes. For instance, STT_OUTPUT from AWS transcribe is replaced by STT_OUTPUT_CLEAN for use by AWS translate (for obvious performance reasons). For the same reason, a clean subtitle file is provided for the translated file. The two files stt_output_clean.txt and srt_translation_output.srt are preloaded with data contained in the website folder when the project is deployed using Gradle.
 
 Setup procedure
-* Clone this repository to your local harddrive: Cmd -> “git clone https://github.com/ebu/mcma-projects
+* Clone this repository to your local harddrive: Cmd -> “git clone https://github.com/ebu/mcma-projects or from the repo online and /or using the github app.
 * Navigate to the multi-cloud-ai-workflow folder.
 * Select the azure_sttbenchmarking branch
 * Create file named gradle.properties
@@ -51,24 +51,32 @@ environmentType=ibc
 awsAccountId=xxxxxxxxxxx
 
 awsAccessKey=yyyyyyyyyyy
+
 awsSecretKey=zzzzzzzzzz
+
 awsRegion=eu-west-1
+
 awsInstanceType=t2.micro````````
+
 awsInstanceCount=1
+
 AzureLocation=trial
+
 AzureAccountID=aaaaaaaaaaa
+
 AzureSubscriptionKey=bbbbbbbbbbbb
+
 AzureApiUrl=https://api.videoindexer.aiSave the file.
+
 `
 
 * Open command line in multi-cloud-ai-workflow folder.
 * Execute gradlew deploy and let it run. This can take a few minutes. (Execute gradlew destroy to uninstall e.g. if demo is not used)
 * If no error has occurred until now you have successfully setup the infrastructure in your AWS cloud. Go to https://aws.amazon.com/console/ and sign with AWSAccountID above (IAM user name =”admin” + pwd=”F1m$”) in to see your cloud infrastructure. In case you do have errors it may be that your environmentName is either too long or not unique enough to guarantee unique names for your cloud resources e.g. bucket names.
 * The URL to the demo app is provided in the terminal during the deploy process -> see website_url -> copy and paste in browser
-* Without EC2: upload content to “mcma-media-files” in S3 busket and then copy and paste from there to the “upload” repository.
-•	Cd Users\Evain\Documents\GitHub\mcma-projects\multi-cloud-ai-workflow -> Individual user’s local github repo. 
-•	website_url = https://s3-eu-west-1.amazonaws.com/ch.ebu.mcma.1.eu-west-1.ibc.website/index.html
-•	Media on S3 -> copy content from mcma-media files into ch.ebu.mcma…upload and run workflow 
+* Without EC2: go to content preloaded in S3 bucket “mcma-media-files” and copy and paste from there to the “upload” repository.
+
+* website_url = https://s3-eu-west-1.amazonaws.com/ch.ebu.mcma.1.eu-west-1.ibc.website/index.html after deployment
 
 11.	AWS Console key services
 1.	S3 to monitor and manage the storage buckets
