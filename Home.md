@@ -40,23 +40,25 @@ See the Terraform website (Create directory c:\terraform move zip’s terraform.
 Setup procedure
 * Clone this repository to your local harddrive: Cmd -> “git clone https://github.com/ebu/mcma-projects
 * Navigate to the multi-cloud-ai-workflow folder.
-* Navigate to the azure_sttbenchmarking branch
+* Select the azure_sttbenchmarking branch
 * Create file named gradle.properties
 * Add the following information to the created file and update the parameter values reflecting your AWS account and Azure account
+`
 environmentName=ch.ebu.mcma.1
 environmentType=ibc
 awsAccountId=xxxxxxxxxxx
 awsAccessKey=yyyyyyyyyyy
 awsSecretKey=zzzzzzzzzz
 awsRegion=eu-west-1
-awsInstanceType=t2.micro
+awsInstanceType=t2.micro````````
 awsInstanceCount=1
 AzureLocation=trial
 AzureAccountID=aaaaaaaaaaa
 AzureSubscriptionKey=bbbbbbbbbbbb
 AzureApiUrl=https://api.videoindexer.aiSave the file.
+`
 
-*Open command line in multi-cloud-ai-workflow folder.
+* Open command line in multi-cloud-ai-workflow folder.
 * Execute gradlew deploy and let it run. This can take a few minutes. (Execute gradlew destroy to uninstall e.g. if demo is not used)
 * If no error has occurred until now you have successfully setup the infrastructure in your AWS cloud. Go to https://aws.amazon.com/console/ and sign with AWSAccountID above (IAM user name =”admin” + pwd=”F1m$”) in to see your cloud infrastructure. In case you do have errors it may be that your environmentName is either too long or not unique enough to guarantee unique names for your cloud resources e.g. bucket names.
 * The URL to the demo app is provided in the terminal during the deploy process -> see website_url -> copy and paste in browser
