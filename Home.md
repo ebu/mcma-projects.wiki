@@ -174,7 +174,7 @@ d)	Transcribe-audio: speech to text
 4. Run workflow (name and description are required) – if workflow is validated, click on “goto workflow”.
 5. In case of doubt, monitor progress from AWS console -> step function, could watch, etc.
 
-###VI.	ADDITIONAL INFORMATION 
+### VI.	ADDITIONAL INFORMATION 
 1.	Deploy service on ECS from docker image
 a)	Example of service: sttBenchmarking from https://benchmarkstt.readthedocs.io/en/latest/INSTALL.html -> docker -> 
 b)	Better OS -> MAC OS
