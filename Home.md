@@ -47,7 +47,8 @@ See the Terraform website (Create directory c:\terraform move zip’s terraform.
 * Create file named gradle.properties
 * Add the following information to the created file and update the parameter values reflecting your AWS account and Azure account.
 `
-# Mandatory settings
+**Mandatory settings**
+
 environmentName=com.your-domain.mcma
 
 environmentType=dev or ibc
@@ -62,13 +63,13 @@ awsRegion=<YOUR_AWS_REGION> e.g. eu-west-1
 
 environmentName=ch.ebu.mcma.1
 
-#if EC2 is used
+**if EC2 is used**
 
 awsInstanceType=<EC2_TRANSFORM_SERVICE_INSTANCE_TYPE - DEFAULTS TO "t2.micro">
 
 awsInstanceCount=<EC2_TRANSFORM_SERVICE_INSTANCE_COUNT - DEFAULTS TO "1">
 
-# Optional settings, though without configuration some features may not work
+**Optional settings, though without configuration some features may not work**
 
 AzureLocation =  <YOUR AZURE REGION - USE "trial" FOR TESTING>
 
