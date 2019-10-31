@@ -106,15 +106,15 @@ Save the file.
 * Cloudwatch to visualise logs
 * Workflow step logs (step logs identified by the step number and service logs: e.g. ibc-aws-ai-service-worker
 
-##Run website locally (for debugging)
+## Run website locally (for debugging)
 
-    After deployment (`gradle deploy`) has been successful, go to S3Bucket (https://s3.console.aws.amazon.com/s3/home)
+* After deployment (`gradle deploy`) has been successful, go to S3Bucket (https://s3.console.aws.amazon.com/s3/home)
 
-    Download the file `config.json` under the `environmentName“-”awsRegion”-website` folder
+* Download the file `config.json` under the `environmentName“-”awsRegion”-website` folder
 
-    Put it under `multi-cloud-ai-workflow/website/src`
+* Put it under `multi-cloud-ai-workflow/website/src`
 
-    Under `multi-cloud-ai-workflow/website`, run `npm run start`
+* Under `multi-cloud-ai-workflow/website`, run `npm run start`
 
 ## UPDATING WORKFLOW WITH NEW SERVICE
 
@@ -246,3 +246,5 @@ GoogleApiUrl=
 
 
 
+
+***
