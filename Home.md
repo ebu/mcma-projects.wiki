@@ -47,6 +47,7 @@ See the Terraform website (Create directory c:\terraform move zip’s terraform.
 * Create file named gradle.properties
 * Add the following information to the created file and update the parameter values reflecting your AWS account and Azure account.
 `
+
 **Mandatory settings**
 
 environmentName=com.your-domain.mcma
