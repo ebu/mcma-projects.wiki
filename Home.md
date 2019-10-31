@@ -47,30 +47,46 @@ See the Terraform website (Create directory c:\terraform move zip’s terraform.
 * Create file named gradle.properties
 * Add the following information to the created file and update the parameter values reflecting your AWS account and Azure account.
 `
+# Mandatory settings
+environmentName=com.your-domain.mcma
+
+environmentType=dev or ibc
+
+awsAccountId=<YOUR_AWS_ACCOUNT_ID>
+
+awsAccessKey=<YOUR_AWS_ACCESS_KEY>
+
+awsSecretKey=<YOUR_AWS_SECRET_KEY>
+
+awsRegion=<YOUR_AWS_REGION> e.g. eu-west-1
 
 environmentName=ch.ebu.mcma.1
 
-environmentType=ibc
+#if EC2 is used
 
-awsAccountId=xxxxxxxxxxx
+awsInstanceType=<EC2_TRANSFORM_SERVICE_INSTANCE_TYPE - DEFAULTS TO "t2.micro">
 
-awsAccessKey=yyyyyyyyyyy
+awsInstanceCount=<EC2_TRANSFORM_SERVICE_INSTANCE_COUNT - DEFAULTS TO "1">
 
-awsSecretKey=zzzzzzzzzz
+# Optional settings, though without configuration some features may not work
 
-awsRegion=eu-west-1
+AzureLocation =  <YOUR AZURE REGION - USE "trial" FOR TESTING>
 
-awsInstanceType=t2.micro
+AzureAccountID = <YOUR AZURE Video Indexer Account ID> 
 
-awsInstanceCount=1
+AzureSubscriptionKey = <YOUR AZURE SUBSCRIPTION KEY>
+
+AzureApiUrl = <AZURE VIDEO API END[POINT DEFAULT IS: https://api.videoindexer.ai>
+
+googleProjectId=<YOUR GOOGLE CLOUD PROJECT ID>
+
+googleBucketName=<YOUR GOOGLE CLOUD STORAGE BUCKET NAME>
+
+googleClientEmail= <YOUR GOOGLE CLOUD CLIENT EMAIL>
+
+googlePrivateKey= <YOUR GOOGLE CLOUD PRIVATE KEY>
 
 AzureLocation=trial
-
-AzureAccountID=aaaaaaaaaaa
-
-AzureSubscriptionKey=bbbbbbbbbbbb
-
-AzureApiUrl=https://api.videoindexer.ai
 
 Save the file.
 `
