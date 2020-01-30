@@ -116,7 +116,7 @@ Save the file.
 
 * Under `multi-cloud-ai-workflow/website`, run `npm run start`
 
-## UPDATING WORKFLOW WITH NEW SERVICE
+## UPDATING WORKFLOW WITH A NEW SERVICE
 
 ### I - Workflow step "job description and call" 
 
@@ -178,7 +178,7 @@ d)	Transcribe-audio: speech to text
 6. Next step consists of updating the index.js under worker/src: define the  dependencies, addProfiles and handleOperations as appropriate
 7. Update the s3-trigger (beware of the patterns and the note on how to EXTRACT UUID FROM FILENAME!!) and sns-trigger files
 
-### III.	REGISTER JOB OUTPUT RESULTS
+### III. REGISTER JOB OUTPUT RESULTS
 * Each register step follows the same pattern
 1. Get the data / resources files coming as output from the service
 2. Consolidate resources as files at chosen locations and associations of the essences as locators in bmContent and provide httpEndpoints
