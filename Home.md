@@ -205,13 +205,17 @@ d)	Transcribe-audio: speech to text
 
 ### VI.	ADDITIONAL INFORMATION 
 1.	Deploy service on ECS from docker image
+
 a)	Example of service: sttBenchmarking from https://benchmarkstt.readthedocs.io/en/latest/INSTALL.html -> docker -> 
 b)	Better OS -> MAC OS
 c)	Install docker – docs.docker.com/docker-for-mac/install/
 d)	docker run --name benchmarkstt -p 1234:8080 --rm benchmarkstt:latest
 e)	install python 3.6+ https://wsvincent.com/install-python3-mac/ 
 f)	install AWS CLI : https://docs.aws.amazon.com/cli/latest/userguide/install-macos.html
-g)	push docker image to ecr/ecs using aws cli https://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_AWSCLI.html#AWSCLI_get-login or follow instructions in following fargate youtube video…
+g)	push docker image to ecr/ecs using aws cli 
+
+https://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_AWSCLI.html#AWSCLI_get-login or follow instructions in following fargate youtube video…
+
 h)	create service and task accessing docker image -> aws fargate -> https://www.youtube.com/watch?v=fmFlAWtKnGA 
 •	Use the repository URI when asked for the repository ID
 •	If correctly installed, there should be a cluster associated to a service and a running task
@@ -222,7 +226,7 @@ Deploy troubles
 Error messages like xxx exists, etc.
 Go to AWS console and delete all manually: S3, step functions, lambda and in IAM (roles and policies)
 
-Google Extension
+### Google Extension (Work in Progress...)
 -	Create new google-ai-service.tf file under deployment/services
 -	Create new google steps under workflows/ai/61-extract-audio-google -> initialize with const JOB_PROFILE_NAME = "ExtractAudio"; const JOB_RESULTS_PREFIX = "ExtractAudioJobResults/"; andinputFile: event.data.mediaFileLocator
 -	Create new multi-cloud-ai-workflow/services/google-ai-workflow/worer/src/profiles/extractAudio.js and add ffmpeg… plus update index.js (align profileName in index.js with profileName in init step, here 61.
