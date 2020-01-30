@@ -237,7 +237,7 @@ Error messages like xxx exists, etc.
 
 Go to AWS console and delete all manually: S3, step functions, lambda and in IAM (roles and policies)
 
-### Google Extension (Work in Progress...)
+### VII GOOGLE EXTENSION (Work in Progress...)
 -	Create new google-ai-service.tf file under deployment/services
 -	Create new google steps under workflows/ai/61-extract-audio-google -> initialize with const JOB_PROFILE_NAME = "ExtractAudio"; const JOB_RESULTS_PREFIX = "ExtractAudioJobResults/"; andinputFile: event.data.mediaFileLocator
 -	Create new multi-cloud-ai-workflow/services/google-ai-workflow/worer/src/profiles/extractAudio.js and add ffmpeg… plus update index.js (align profileName in index.js with profileName in init step, here 61.
